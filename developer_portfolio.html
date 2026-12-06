@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>Developer Portfolio | Your Name</title>
+  <meta name="description" content="Developer portfolio featuring ShiftMate, a smart warehouse management dashboard, and Python projects.">
+  <style>
+    :root{--bg:#0b1020;--panel:#121a2e;--panel2:#17223a;--text:#eef3ff;--muted:#aab6d0;--line:rgba(255,255,255,.1);--blue:#6c8cff;--cyan:#53d6d0;--max:1120px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(circle at 80% 0%,#1c2c55 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 40px));margin:auto}
+    header{position:sticky;top:0;z-index:5;background:rgba(11,16,32,.82);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:800;letter-spacing:.3px}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:25px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--text)}
+    .hero{padding:94px 0 76px;display:grid;grid-template-columns:1.25fr .75fr;gap:50px;align-items:center}.eyebrow{color:var(--cyan);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
+    h1{font-size:clamp(42px,6vw,68px);line-height:1.08;letter-spacing:-2px;margin:16px 0}.gradient{background:linear-gradient(90deg,#8ca5ff,#58e0d2);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .lead{color:var(--muted);font-size:18px;max-width:650px}.actions{display:flex;gap:13px;flex-wrap:wrap;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:12px;font-weight:700;font-size:14px;border:1px solid var(--line);transition:.2s}.btn.primary{background:linear-gradient(110deg,#5878f5,#647eff);border:0;color:white}.btn:hover{transform:translateY(-2px)}.btn.secondary{background:rgba(255,255,255,.04)}
+    .hero-card{background:linear-gradient(145deg,rgba(108,140,255,.18),rgba(83,214,208,.07));border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 25px 80px rgba(0,0,0,.22)}
+    .terminal{background:#080d19;border:1px solid var(--line);border-radius:16px;padding:18px;font:13px/1.9 ui-monospace,SFMono-Regular,Consolas,monospace;color:#c5d1ed}.terminal .dim{color:#7484a6}.terminal .green{color:#73e0b4}.terminal .purple{color:#a9a5ff}
+    section{padding:68px 0}.section-head{margin-bottom:28px}.section-head .eyebrow{font-size:12px}.section-head h2{font-size:clamp(28px,4vw,38px);line-height:1.2;margin:8px 0}.section-head p{color:var(--muted);margin:0;max-width:700px}
+    .feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(150deg,rgba(23,34,58,.94),rgba(18,26,46,.94));border:1px solid var(--line);border-radius:18px;padding:22px}.icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(108,140,255,.16);font-size:20px;margin-bottom:13px}.card h3{margin:4px 0 8px;font-size:18px}.card p{color:var(--muted);margin:0;font-size:14px}
+    .project{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:stretch}.project-visual{border:1px solid var(--line);border-radius:20px;padding:18px;background:linear-gradient(145deg,#172747,#10182b);min-height:300px;display:flex;align-items:center}
+    .mock{width:100%;background:#f7f9ff;color:#202b45;border-radius:12px;padding:13px;box-shadow:0 18px 40px #0005;font-size:10px}.mock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:800}.mock-pill{background:#e8efff;color:#4265d7;border-radius:20px;padding:4px 8px}.mock-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}.mock-stat{background:white;border:1px solid #e7ebf4;border-radius:7px;padding:10px}.mock-stat b{display:block;font-size:18px}.mock-row{display:flex;justify-content:space-between;padding:8px;margin-top:7px;background:white;border-radius:6px}.project-copy h3{font-size:26px;margin:5px 0 10px}.project-copy p,.project-copy li{color:var(--muted)}.project-copy ul{padding-left:19px}.tags{display:flex;gap:8px;flex-wrap:wrap;margin:17px 0}.tag{font-size:12px;padding:6px 10px;border-radius:30px;background:rgba(108,140,255,.13);border:1px solid rgba(108,140,255,.22);color:#cbd6ff}
+    .status{display:inline-flex;align-items:center;gap:8px;color:#f2d58c;font-size:12px;font-weight:700}.dot{width:7px;height:7px;border-radius:50%;background:#e9bd59}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}.skill-list{display:flex;flex-wrap:wrap;gap:10px}.skill{border:1px solid var(--line);background:rgba(255,255,255,.035);border-radius:10px;padding:9px 13px;color:#dce5fb;font-size:14px}
+    .timeline{display:grid;gap:14px}.timeline .card{padding:18px}.timeline small{color:var(--cyan);font-weight:700}.timeline h3{margin:3px 0 5px}
+    .contact{background:linear-gradient(120deg,rgba(108,140,255,.16),rgba(83,214,208,.08));border:1px solid var(--line);border-radius:22px;padding:32px;display:flex;justify-content:space-between;align-items:center;gap:24px}.contact h2{margin:0 0 7px}.contact p{margin:0;color:var(--muted)}
+    footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13px}.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    @media(max-width:800px){.hero,.project,.two-col{grid-template-columns:1fr}.hero{padding:65px 0 48px}.feature-grid{grid-template-columns:1fr 1fr}.navlinks{gap:12px;font-size:12px}.contact{align-items:flex-start;flex-direction:column}}
+    @media(max-width:520px){.wrap{width:min(100% - 28px,var(--max))}.navlinks a:nth-child(2),.navlinks a:nth-child(3){display:none}.feature-grid{grid-template-columns:1fr}section{padding:48px 0}.hero{gap:28px}.lead{font-size:16px}}
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">DEV<span>PORTFOLIO</span></a>
+    <div class="navlinks">
+      <a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow">Developer Portfolio</div>
+      <h1>Building useful<br><span class="gradient">digital solutions.</span></h1>
+      <p class="lead">Hello, I'm <strong>[Your Name]</strong> — a developer learning by building practical web applications, Python projects and AI-powered tools. I enjoy turning real problems into simple, user-friendly solutions.</p>
+      <div class="actions"><a class="btn primary" href="#projects">Explore my work ↘</a><a class="btn secondary" href="#contact">Contact me</a></div>
+    </div>
+    <div class="hero-card">
+      <div class="terminal">
+        <div><span class="dim">01</span> <span class="purple">const</span> developer = {</div>
+        <div><span class="dim">02</span> &nbsp; focus: <span class="green">"Web + Python"</span>,</div>
+        <div><span class="dim">03</span> &nbsp; building: <span class="green">"ShiftMate"</span>,</div>
+        <div><span class="dim">04</span> &nbsp; mindset: <span class="green">"Learn. Build. Improve."</span></div>
+        <div><span class="dim">05</span> };</div>
+        <br><div><span class="dim">// Always working on the next idea.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">About me</div><h2>Curious mind. Practical builder.</h2><p>I'm developing my skills through hands-on projects. My focus is writing understandable code, learning how applications work end to end, and improving the experience for the people who use them.</p></div>
+      <div class="feature-grid">
+        <article class="card"><div class="icon">⌘</div><h3>Problem solving</h3><p>Breaking a task into smaller steps and building a practical solution.</p></article>
+        <article class="card"><div class="icon">⌁</div><h3>Learning by building</h3><p>Practising programming concepts through projects and iteration.</p></article>
+        <article class="card"><div class="icon">✦</div><h3>User-focused thinking</h3><p>Creating clean interfaces that make common tasks easier to understand.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Featured project</div><h2>My work</h2><p>A closer look at the project I'm currently developing.</p></div>
+      <div class="project">
+        <div class="project-visual" aria-label="Illustrative ShiftMate dashboard preview">
+          <div class="mock">
+            <div class="mock-top"><span>ShiftMate <span style="color:#6683e8">●</span></span><span class="mock-pill">Warehouse overview</span></div>
+            <div class="mock-stats">
+              <div class="mock-stat"><span>Orders</span><b>—</b><span>Live data</span></div>
+              <div class="mock-stat"><span>On-time</span><b>—</b><span>Performance</span></div>
+              <div class="mock-stat"><span>Pending</span><b>—</b><span>Needs attention</span></div>
+            </div>
+            <div class="mock-row"><span>Order tracking</span><b>View orders →</b></div>
+            <div class="mock-row"><span>Delivery alerts</span><b>Check deadlines →</b></div>
+            <div class="mock-row"><span>Assistant</span><b>Voice + chat concept</b></div>
+            <p style="color:#7d879c;margin:12px 2px 0">Illustrative preview · no sample business data</p>
+          </div>
+        </div>
+        <div class="project-copy">
+          <div class="status"><span class="dot"></span> IN DEVELOPMENT</div>
+          <h3>ShiftMate – Smart Warehouse Management</h3>
+          <p>A web dashboard concept for organising warehouse orders, monitoring delivery deadlines and bringing important order information into one place.</p>
+          <ul>
+            <li>Order management interface for adding, viewing and updating orders.</li>
+            <li>Dashboard concepts for pending alerts and delivery deadlines.</li>
+            <li>Google Sheets and Google Apps Script backend integration.</li>
+            <li>AI assistant and voice interaction interface under development.</li>
+          </ul>
+          <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JavaScript</span><span class="tag">Google Apps Script</span><span class="tag">Google Sheets</span><span class="tag">Gemini API</span></div>
+          <div class="actions">
+            <a class="btn primary" href="https://rvsanjay3245-hash.github.io/shiftmate-dashboard/" target="_blank" rel="noopener">View live page ↗</a>
+            <a class="btn secondary" href="https://github.com/rvsanjay3245-hash/shiftmate-dashboard" target="_blank" rel="noopener">View GitHub ↗</a>
+          </div>
+          <p style="font-size:12px">Note: The hosted preview is a work in progress; backend and voice features may not yet work on the public page.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Tech stack</div><h2>Skills I'm developing</h2><p>These are learning and project tools, not a claim of professional-level expertise.</p></div>
+      <div class="two-col">
+        <div class="card"><h3>Programming & web</h3><div class="skill-list"><span class="skill">Python fundamentals</span><span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">JavaScript</span></div></div>
+        <div class="card"><h3>Tools & platforms</h3><div class="skill-list"><span class="skill">VS Code</span><span class="skill">GitHub</span><span class="skill">Google Sheets</span><span class="skill">Google Apps Script</span><span class="skill">Gemini API</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="more-projects">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Learning projects</div><h2>More things I've built</h2><p>Small projects that help me practise programming fundamentals.</p></div>
+      <div class="feature-grid">
+        <article class="card"><div class="icon">🐍</div><h3>Python practice projects</h3><p>Beginner exercises and small programs using conditions, loops, functions, lists and user input.</p><div class="tags"><span class="tag">Python</span><span class="tag">Logic</span></div></article>
+        <article class="card"><div class="icon">📚</div><h3>Student Management</h3><p>A practice project exploring how to add, view, search, update and delete student records.</p><div class="tags"><span class="tag">Python</span><span class="tag">Lists</span><span class="tag">Functions</span></div></article>
+        <article class="card"><div class="icon">💰</div><h3>Expense Tracker</h3><p>A practice project for recording expenses, displaying saved entries and calculating total spending.</p><div class="tags"><span class="tag">Python</span><span class="tag">Data handling</span></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="contact">
+        <div><div class="eyebrow">Get in touch</div><h2>Let's connect.</h2><p>Have a question about my projects or want to share feedback? Reach out.</p></div>
+        <div class="actions" style="margin:0"><a class="btn primary" href="mailto:YOUR_EMAIL@example.com">Email me ↗</a><a class="btn secondary" href="https://github.com/rvsanjay3245-hash" target="_blank" rel="noopener">GitHub profile ↗</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap foot"><span>© <span id="year"></span> [Your Name]. Built with HTML, CSS & JavaScript.</span><span>Learning, building and improving.</span></div></footer>
+<script>document.getElementById('year').textContent=new Date().getFullYear();</script>
+</body>
+</html>
